@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تتبع الطلب — جيبارت</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+<div id="nav-root"></div>
+<section class="section" style="max-width:680px;margin:0 auto;">
+  <div class="sec-title">تتبع <span>طلبك</span></div>
+  <div class="card" style="padding:24px;margin-top:20px;">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;">أدخل رقم الطلب</div>
+    <div style="display:flex;gap:10px;">
+      <input class="fi" id="order-num" type="text" placeholder="مثال: GP-10481" style="flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:'Cairo',sans-serif;font-size:14px;outline:none;direction:ltr;text-align:right;" value="GP-10481">
+      <button class="btn-pr" onclick="trackOrder()"><i class="ti ti-search"></i> تتبع</button>
+    </div>
+  </div>
+  <div id="track-result" style="margin-top:20px;"></div>
+</section>
+<div id="footer-root"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML=renderNav('تتبع طلبك');
+document.getElementById('footer-root').innerHTML=renderFooter();
+updateCartUI();
+
+const steps=[
+  {icon:'ti-circle-check',label:'تم تأكيد الطلب',sub:'30 مايو 2026 — 9:15 ص',done:true},
+  {icon:'ti-package',label:'تم الاستلام من المتجر',sub:'30 مايو 2026 — 11:40 ص',done:true},
+  {icon:'ti-truck',label:'المندوب في الطريق إليك',sub:'30 مايو 2026 — 1:22 م',done:true},
+  {icon:'ti-home',label:'تم التوصيل',sub:'قريباً',done:false},
+];
+
+function trackOrder(){
+  const num=document.getElementById('order-num').value.trim()||'GP-10481';
+  document.getElementById('track-result').innerHTML=`
+    <div class="card" style="padding:24px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div style="font-size:18px;font-weight:900;">#${num}</div>
+          <div style="font-size:13px;color:var(--muted);">شمعات إشعال بلاتينية بوش</div>
+        </div>
+        <span class="badge badge-gold"><i class="ti ti-truck" style="font-size:11px;"></i> المندوب في الطريق</span>
+      </div>
+      <div style="position:relative;padding-right:28px;">
+        ${steps.map((s,i)=>`
+        <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:${i<steps.length-1?'0':'0'};">
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <div style="width:32px;height:32px;border-radius:50%;background:${s.done?'var(--pr)':'var(--surface)'};border:2px solid ${s.done?'var(--pr)':'var(--border)'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="ti ${s.icon}" style="font-size:15px;color:${s.done?'#fff':'var(--border)'};"></i>
+            </div>
+            ${i<steps.length-1?`<div style="width:2px;height:40px;background:${s.done?'var(--pr)':'var(--border)'};"></div>`:''}
+          </div>
+          <div style="padding-top:4px;padding-bottom:${i<steps.length-1?'0':'0'};">
+            <div style="font-size:14px;font-weight:700;color:${s.done?'var(--text)':'var(--muted)'};">${s.label}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${s.sub}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div style="background:var(--surface);border-radius:10px;padding:14px;margin-top:20px;display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--pr);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-user" style="color:#fff;font-size:18px;"></i></div>
+        <div><div style="font-size:13px;font-weight:700;">فهد السلمي — المندوب</div><div style="font-size:11px;color:var(--muted);">على بُعد 3.2 كم منك</div></div>
+        <a href="tel:0500000000" style="margin-right:auto;"><button class="btn-ghost" style="padding:8px 14px;"><i class="ti ti-phone"></i> اتصال</button></a>
+      </div>
+    </div>`;
+}
+trackOrder();
+</script>
+</body></html>

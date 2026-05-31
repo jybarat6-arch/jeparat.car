@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إتمام الشراء — جيبارت</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+<div id="nav-root"></div>
+<section class="section">
+  <div class="sec-title">إتمام <span>الشراء</span></div>
+  <!-- STEPS -->
+  <div style="display:flex;align-items:center;gap:0;margin:20px 0 28px;">
+    <div class="step-item active" id="s1"><div class="step-circle">1</div><span>بيانات التوصيل</span></div>
+    <div style="flex:1;height:2px;background:var(--border);" id="line1"></div>
+    <div class="step-item" id="s2"><div class="step-circle">2</div><span>الدفع</span></div>
+    <div style="flex:1;height:2px;background:var(--border);" id="line2"></div>
+    <div class="step-item" id="s3"><div class="step-circle">3</div><span>تأكيد الطلب</span></div>
+  </div>
+  <style>
+    .step-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);}
+    .step-item.active{color:var(--pr);}
+    .step-item.done{color:var(--green);}
+    .step-circle{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+    .step-item.active .step-circle{border-color:var(--pr);background:var(--pr);color:#fff;}
+    .step-item.done .step-circle{border-color:var(--green);background:var(--green);color:#fff;}
+    .fi{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Cairo',sans-serif;font-size:13px;color:var(--text);outline:none;direction:rtl;background:var(--card);}
+    .fi:focus{border-color:var(--pr);}
+    .fl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;display:block;}
+  </style>
+  <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start;">
+    <div>
+      <!-- STEP 1 -->
+      <div id="step1">
+        <div class="card" style="padding:20px;margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;"><i class="ti ti-map-pin" style="color:var(--pr);"></i> عنوان التوصيل</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div><label class="fl">الاسم الأول *</label><input class="fi" type="text" placeholder="محمد"></div>
+            <div><label class="fl">اسم العائلة *</label><input class="fi" type="text" placeholder="العتيبي"></div>
+            <div><label class="fl">رقم الجوال *</label><input class="fi" type="tel" placeholder="05XXXXXXXX" dir="ltr"></div>
+            <div><label class="fl">المدينة *</label>
+              <select class="fi"><option>الرياض</option><option>جدة</option><option>مكة المكرمة</option><option>الدمام</option><option>المدينة المنورة</option></select>
+            </div>
+            <div style="grid-column:1/-1;"><label class="fl">الحي والشارع *</label><input class="fi" type="text" placeholder="الحي، الشارع، رقم المبنى"></div>
+            <div><label class="fl">الرمز البريدي</label><input class="fi" type="text" placeholder="12345"></div>
+            <div><label class="fl">ملاحظات للسائق</label><input class="fi" type="text" placeholder="اختياري"></div>
+          </div>
+        </div>
+        <button class="btn-pr" style="width:100%;justify-content:center;padding:13px;" onclick="goStep(2)">التالي: الدفع <i class="ti ti-arrow-left"></i></button>
+      </div>
+      <!-- STEP 2 -->
+      <div id="step2" style="display:none;">
+        <div class="card" style="padding:20px;margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;"><i class="ti ti-credit-card" style="color:var(--pr);"></i> طريقة الدفع</div>
+          <div style="display:flex;flex-direction:column;gap:10px;" id="pay-methods">
+            <label onclick="selectPay(this)" style="display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--pr);border-radius:10px;cursor:pointer;background:#FFF8F7;">
+              <div style="width:20px;height:20px;border-radius:50%;border:2px solid var(--pr);background:var(--pr);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:50%;background:#fff;"></div></div>
+              <i class="ti ti-cash" style="font-size:20px;color:var(--pr);"></i>
+              <div><div style="font-size:13px;font-weight:700;">الدفع عند الاستلام</div><div style="font-size:11px;color:var(--muted);">ادفع نقداً أو بالبطاقة عند التوصيل</div></div>
+            </label>
+            <label onclick="selectPay(this)" style="display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:10px;cursor:pointer;">
+              <div style="width:20px;height:20px;border-radius:50%;border:2px solid var(--border);"></div>
+              <i class="ti ti-credit-card" style="font-size:20px;color:var(--muted);"></i>
+              <div><div style="font-size:13px;font-weight:700;">بطاقة ائتمانية / مدى</div><div style="font-size:11px;color:var(--muted);">Visa، Mastercard، مدى</div></div>
+            </label>
+            <label onclick="selectPay(this)" style="display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:10px;cursor:pointer;">
+              <div style="width:20px;height:20px;border-radius:50%;border:2px solid var(--border);"></div>
+              <i class="ti ti-brand-apple" style="font-size:20px;color:var(--muted);"></i>
+              <div><div style="font-size:13px;font-weight:700;">Apple Pay</div><div style="font-size:11px;color:var(--muted);">دفع سريع بـ Apple Pay</div></div>
+            </label>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-ghost" style="padding:13px 20px;" onclick="goStep(1)"><i class="ti ti-arrow-right"></i> رجوع</button>
+          <button class="btn-pr" style="flex:1;justify-content:center;padding:13px;" onclick="goStep(3)">تأكيد الطلب <i class="ti ti-check"></i></button>
+        </div>
+      </div>
+      <!-- STEP 3 -->
+      <div id="step3" style="display:none;text-align:center;padding:40px 20px;">
+        <div style="width:72px;height:72px;border-radius:50%;background:var(--green-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;"><i class="ti ti-check" style="font-size:32px;color:#3B6D11;"></i></div>
+        <div style="font-size:22px;font-weight:900;margin-bottom:8px;">تم تأكيد طلبك!</div>
+        <div style="font-size:14px;color:var(--muted);margin-bottom:24px;">رقم الطلب: <strong style="color:var(--pr);">#GP-10499</strong><br>سيصلك خلال 24 ساعة</div>
+        <a href="track.html"><button class="btn-pr" style="margin-left:10px;">تتبع الطلب</button></a>
+        <a href="index.html"><button class="btn-ghost">العودة للرئيسية</button></a>
+      </div>
+    </div>
+    <!-- ORDER SUMMARY -->
+    <div class="card" style="padding:18px;" id="order-summary"></div>
+  </div>
+</section>
+<div id="footer-root"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML=renderNav('');
+document.getElementById('footer-root').innerHTML=renderFooter();
+updateCartUI();
+
+function renderSummary(){
+  const subtotal=cart.reduce((a,i)=>a+i.price*i.qty,0)||0;
+  const shipping=subtotal>300?0:25;
+  document.getElementById('order-summary').innerHTML=`
+    <div style="font-size:14px;font-weight:700;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:10px;">ملخص الطلب</div>
+    ${cart.map(i=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;"><span>${i.name} × ${i.qty}</span><span style="font-weight:700;">ر.س ${i.price*i.qty}</span></div>`).join('')}
+    <div style="border-top:1px solid var(--border);margin:12px 0;"></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="color:var(--muted);">المجموع</span><span>ر.س ${subtotal}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px;"><span style="color:var(--muted);">الشحن</span><span>${shipping?'ر.س '+shipping:'مجاني'}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;"><span>الإجمالي</span><span style="color:var(--pr);">ر.س ${subtotal+shipping}</span></div>`;
+}
+renderSummary();
+
+let currentStep=1;
+function goStep(n){
+  currentStep=n;
+  [1,2,3].forEach(i=>{
+    document.getElementById('step'+i).style.display=i===n?'block':'none';
+    const el=document.getElementById('s'+i);
+    el.className='step-item'+(i<n?' done':i===n?' active':'');
+    el.querySelector('.step-circle').innerHTML=i<n?'<i class="ti ti-check" style="font-size:12px;"></i>':i;
+    if(i<3) document.getElementById('line'+i).style.background=i<n?'var(--green)':'var(--border)';
+  });
+  if(n===3){cart=[];saveCart();updateCartUI();}
+}
+
+function selectPay(el){
+  document.querySelectorAll('#pay-methods label').forEach(l=>{l.style.borderColor='var(--border)';l.style.background='';const r=l.querySelector('div');r.style.background='';r.style.borderColor='var(--border)';r.innerHTML='';});
+  el.style.borderColor='var(--pr)';el.style.background='#FFF8F7';
+  const r=el.querySelector('div');r.style.background='var(--pr)';r.style.borderColor='var(--pr)';r.innerHTML='<div style="width:8px;height:8px;border-radius:50%;background:#fff;"></div>';
+}
+</script>
+</body></html>

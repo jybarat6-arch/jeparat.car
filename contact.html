@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تواصل معنا — جيبارت</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+<div id="nav-root"></div>
+<section class="section" style="max-width:800px;margin:0 auto;">
+  <div class="sec-title">تواصل <span>معنا</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;align-items:start;">
+    <div>
+      <div class="card" style="padding:20px;margin-bottom:16px;">
+        <div style="font-size:14px;font-weight:700;margin-bottom:16px;">أرسل رسالة</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div><label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px;">الاسم الكامل</label><input type="text" placeholder="اسمك" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Cairo',sans-serif;font-size:13px;outline:none;"></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px;">رقم الجوال / البريد</label><input type="text" placeholder="05XXXXXXXX" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Cairo',sans-serif;font-size:13px;outline:none;"></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px;">الموضوع</label>
+            <select style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Cairo',sans-serif;font-size:13px;outline:none;background:var(--card);">
+              <option>استفسار عن منتج</option><option>مشكلة في طلب</option><option>طلب إرجاع</option><option>غير ذلك</option>
+            </select>
+          </div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px;">الرسالة</label><textarea placeholder="اكتب رسالتك هنا..." rows="4" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Cairo',sans-serif;font-size:13px;outline:none;resize:vertical;"></textarea></div>
+          <button class="btn-pr" style="justify-content:center;" onclick="showToast('✓ تم إرسال رسالتك — سنرد خلال 24 ساعة')"><i class="ti ti-send"></i> إرسال الرسالة</button>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card" style="padding:18px;display:flex;align-items:center;gap:14px;">
+        <div style="width:44px;height:44px;border-radius:10px;background:#FCEBEB;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-phone" style="font-size:20px;color:var(--pr);"></i></div>
+        <div><div style="font-size:13px;font-weight:700;margin-bottom:2px;">اتصل بنا</div><div style="font-size:14px;color:var(--pr);font-weight:700;">920-000-1234</div><div style="font-size:11px;color:var(--muted);">الأحد – الخميس، 8ص – 10م</div></div>
+      </div>
+      <div class="card" style="padding:18px;display:flex;align-items:center;gap:14px;">
+        <div style="width:44px;height:44px;border-radius:10px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-brand-whatsapp" style="font-size:20px;color:var(--green);"></i></div>
+        <div><div style="font-size:13px;font-weight:700;margin-bottom:2px;">واتساب</div><div style="font-size:14px;color:var(--green);font-weight:700;">966-500-000-000+</div><div style="font-size:11px;color:var(--muted);">رد خلال دقائق</div></div>
+      </div>
+      <div class="card" style="padding:18px;display:flex;align-items:center;gap:14px;">
+        <div style="width:44px;height:44px;border-radius:10px;background:var(--blue-lt);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-mail" style="font-size:20px;color:var(--blue);"></i></div>
+        <div><div style="font-size:13px;font-weight:700;margin-bottom:2px;">البريد الإلكتروني</div><div style="font-size:14px;color:var(--blue);font-weight:700;">info@gpart.sa</div><div style="font-size:11px;color:var(--muted);">رد خلال 24 ساعة</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="footer-root"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML=renderNav('تواصل معنا');
+document.getElementById('footer-root').innerHTML=renderFooter();
+updateCartUI();
+</script>
+</body></html>

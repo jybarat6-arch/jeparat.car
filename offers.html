@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>العروض — جيبارت</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+<div id="nav-root"></div>
+<section class="section">
+  <div class="sec-title">العروض و<span>التخفيضات</span></div>
+  <div class="sec-sub">أقوى العروض على قطع الغيار الأصلية</div>
+  <!-- PROMO BANNER -->
+  <div style="background:var(--dark);border-radius:16px;padding:2.5rem;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;border-right:6px solid var(--pr);">
+    <div>
+      <div style="font-size:24px;font-weight:900;color:#fff;margin-bottom:6px;">عرض الأعضاء الجدد <span style="color:var(--pr);">15%</span></div>
+      <div style="color:#B0A99E;font-size:13px;">استخدم كود GPART15 عند الشراء</div>
+    </div>
+    <div style="background:#2E2E2E;border:2px dashed var(--pr);border-radius:10px;padding:14px 24px;text-align:center;">
+      <div style="font-size:11px;color:#888;margin-bottom:4px;">كود الخصم</div>
+      <div style="font-size:20px;font-weight:900;color:var(--pr);letter-spacing:3px;" onclick="navigator.clipboard&&navigator.clipboard.writeText('GPART15');showToast('✓ تم نسخ الكود')">GPART15</div>
+      <div style="font-size:11px;color:#888;margin-top:4px;">انقر لنسخ الكود</div>
+    </div>
+  </div>
+  <!-- SALE PRODUCTS -->
+  <div class="sec-title" style="font-size:20px;">منتجات <span>مخفضة</span></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px;" id="sale-grid"></div>
+</section>
+<div id="footer-root"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML=renderNav('العروض');
+document.getElementById('footer-root').innerHTML=renderFooter();
+updateCartUI();
+const saleProducts=PRODUCTS.filter(p=>p.oldPrice);
+document.getElementById('sale-grid').innerHTML=saleProducts.map(renderProductCard).join('');
+</script>
+</body></html>

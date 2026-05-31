@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قطع الغيار — جيبارت</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+<div id="nav-root"></div>
+<section class="section">
+  <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;">
+    <!-- SIDEBAR FILTER -->
+    <div class="card" style="padding:20px;position:sticky;top:80px;">
+      <div style="font-size:15px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;">
+        التصفية <button class="btn-ghost" style="font-size:11px;padding:3px 10px;" onclick="resetFilters()">إعادة تعيين</button>
+      </div>
+      <div style="margin-bottom:18px;">
+        <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;">الفئة</div>
+        <div id="cat-filters"></div>
+      </div>
+      <div style="margin-bottom:18px;">
+        <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;">نطاق السعر</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="number" id="min-price" placeholder="من" value="0" style="width:80px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-family:'Cairo',sans-serif;font-size:12px;">
+          <span style="color:var(--muted);">—</span>
+          <input type="number" id="max-price" placeholder="إلى" value="1000" style="width:80px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-family:'Cairo',sans-serif;font-size:12px;">
+        </div>
+        <button class="btn-ghost" style="margin-top:10px;width:100%;justify-content:center;" onclick="applyFilters()">تطبيق</button>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;">الحالة</div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:8px;"><input type="checkbox" id="filter-new" onchange="applyFilters()"> جديد أصلي</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" id="filter-alt" onchange="applyFilters()"> بديل</label>
+      </div>
+    </div>
+    <!-- PRODUCTS -->
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <div style="font-size:15px;font-weight:700;" id="result-count">عرض جميع المنتجات</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input class="nav-search" style="background:var(--card);color:var(--text);border-color:var(--border);width:200px;" type="text" id="search-input" placeholder="بحث..." oninput="applyFilters()">
+          <select onchange="applyFilters()" id="sort-sel" style="padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Cairo',sans-serif;font-size:13px;background:var(--card);color:var(--text);">
+            <option value="default">الأكثر مبيعاً</option>
+            <option value="price-asc">السعر: الأقل أولاً</option>
+            <option value="price-desc">السعر: الأعلى أولاً</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" id="products-grid"></div>
+    </div>
+  </div>
+</section>
+<div id="footer-root"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML = renderNav('قطع غيار');
+document.getElementById('footer-root').innerHTML = renderFooter();
+updateCartUI();
+
+const cats=[{id:'all',label:'الكل'},{id:'engine',label:'محرك'},{id:'brakes',label:'فرامل'},{id:'electric',label:'كهرباء'},{id:'body',label:'هيكل'},{id:'suspension',label:'تعليق'}];
+let activeCat = new URLSearchParams(location.search).get('cat')||'all';
+document.getElementById('cat-filters').innerHTML = cats.map(c=>`
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer;" onclick="setCat('${c.id}',this)">
+    <div style="width:16px;height:16px;border-radius:4px;border:1.5px solid ${activeCat===c.id?'var(--pr)':'var(--border)'};background:${activeCat===c.id?'var(--pr)':'transparent'};display:flex;align-items:center;justify-content:center;" id="cb-${c.id}">
+      ${activeCat===c.id?'<i class="ti ti-check" style="color:#fff;font-size:11px;"></i>':''}
+    </div>
+    <span style="font-size:13px;">${c.label}</span>
+  </div>`).join('');
+
+function setCat(id, el){
+  activeCat=id;
+  cats.forEach(c=>{
+    const cb=document.getElementById('cb-'+c.id);
+    if(cb){cb.style.border=`1.5px solid ${c.id===id?'var(--pr)':'var(--border)'}`;cb.style.background=c.id===id?'var(--pr)':'transparent';cb.innerHTML=c.id===id?'<i class="ti ti-check" style="color:#fff;font-size:11px;"></i>':'';}
+  });
+  applyFilters();
+}
+
+function applyFilters(){
+  const q=(document.getElementById('search-input').value||'').toLowerCase();
+  const minP=parseFloat(document.getElementById('min-price').value)||0;
+  const maxP=parseFloat(document.getElementById('max-price').value)||9999;
+  const sort=document.getElementById('sort-sel').value;
+  let list=[...PRODUCTS];
+  if(activeCat!=='all') list=list.filter(p=>p.cat===activeCat);
+  if(q) list=list.filter(p=>p.name.includes(q)||p.brand.toLowerCase().includes(q)||p.compat.includes(q));
+  list=list.filter(p=>p.price>=minP&&p.price<=maxP);
+  if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+  if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+  document.getElementById('result-count').textContent=`${list.length} منتج`;
+  document.getElementById('products-grid').innerHTML=list.length?list.map(renderProductCard).join(''):'<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted);">لا توجد نتائج</div>';
+}
+
+function resetFilters(){activeCat='all';setCat('all');document.getElementById('search-input').value='';document.getElementById('min-price').value=0;document.getElementById('max-price').value=1000;applyFilters();}
+
+applyFilters();
+</script>
+</body></html>

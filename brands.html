@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الماركات — جيبارت</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+<div id="nav-root"></div>
+<section class="section">
+  <div class="sec-title">الماركات <span>العالمية</span></div>
+  <div class="sec-sub">أكثر من 120 ماركة أصلية متوفرة</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;" id="brands-grid"></div>
+</section>
+<div id="footer-root"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML=renderNav('الماركات');
+document.getElementById('footer-root').innerHTML=renderFooter();
+updateCartUI();
+const brands=[
+  {name:'TOYOTA',icon:'🚗',count:1240,color:'#E8380D'},
+  {name:'BMW',icon:'🚘',count:980,color:'#185FA5'},
+  {name:'MERCEDES',icon:'⭐',count:1100,color:'#444'},
+  {name:'NISSAN',icon:'🔵',count:870,color:'#C8380D'},
+  {name:'HYUNDAI',icon:'🔷',count:760,color:'#003087'},
+  {name:'KIA',icon:'🟥',count:650,color:'#BB162B'},
+  {name:'FORD',icon:'🔵',count:540,color:'#003f87'},
+  {name:'HONDA',icon:'🔴',count:480,color:'#CC0000'},
+  {name:'BOSCH',icon:'⚙️',count:320,color:'#E8380D'},
+  {name:'BREMBO',icon:'🛑',count:180,color:'#FF0000'},
+  {name:'PHILIPS',icon:'💡',count:240,color:'#0078D4'},
+  {name:'VARTA',icon:'🔋',count:160,color:'#FFD700'},
+];
+document.getElementById('brands-grid').innerHTML=brands.map(b=>`
+  <a href="products.html?brand=${b.name}" style="text-decoration:none;">
+    <div class="card" style="padding:20px;text-align:center;cursor:pointer;transition:all .2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--pr)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+      <div style="font-size:36px;margin-bottom:10px;">${b.icon}</div>
+      <div style="font-size:16px;font-weight:900;letter-spacing:1px;margin-bottom:4px;">${b.name}</div>
+      <div style="font-size:12px;color:var(--muted);">${b.count} قطعة</div>
+    </div>
+  </a>`).join('');
+</script>
+</body></html>

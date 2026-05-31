@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السلة — جيبارت</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+<div id="nav-root"></div>
+<section class="section">
+  <div class="sec-title">سلة <span>التسوق</span></div>
+  <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:20px;align-items:start;" id="cart-layout">
+    <div id="cart-items"></div>
+    <div class="card" style="padding:20px;" id="cart-summary"></div>
+  </div>
+</section>
+<div id="footer-root"></div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('nav-root').innerHTML = renderNav('');
+document.getElementById('footer-root').innerHTML = renderFooter();
+updateCartUI();
+
+function renderCart(){
+  const itemsEl=document.getElementById('cart-items');
+  const sumEl=document.getElementById('cart-summary');
+  if(!cart.length){
+    itemsEl.innerHTML='<div class="card" style="padding:3rem;text-align:center;"><i class="ti ti-shopping-cart" style="font-size:48px;color:var(--border);"></i><div style="font-size:16px;font-weight:700;margin-top:12px;color:var(--muted);">السلة فارغة</div><a href="products.html"><button class="btn-pr" style="margin-top:16px;">تسوق الآن</button></a></div>';
+    sumEl.innerHTML='';
+    return;
+  }
+  const subtotal=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const shipping=subtotal>300?0:25;
+  const total=subtotal+shipping;
+  itemsEl.innerHTML=cart.map(i=>`
+    <div class="card" style="padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:14px;">
+      <div style="width:70px;height:70px;background:var(--surface);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">📦</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:14px;font-weight:700;margin-bottom:4px;">${i.name}</div>
+        <div style="font-size:13px;color:var(--pr);font-weight:700;">ر.س ${i.price}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+        <button onclick="changeQty('${i.id}',-1)" style="width:32px;height:32px;border:none;background:var(--surface);cursor:pointer;font-size:16px;">−</button>
+        <div style="width:36px;text-align:center;font-weight:700;">${i.qty}</div>
+        <button onclick="changeQty('${i.id}',1)" style="width:32px;height:32px;border:none;background:var(--surface);cursor:pointer;font-size:16px;">+</button>
+      </div>
+      <div style="font-size:15px;font-weight:900;min-width:70px;text-align:left;">ر.س ${i.price*i.qty}</div>
+      <button onclick="removeItem('${i.id}')" style="background:none;border:none;cursor:pointer;color:var(--muted);"><i class="ti ti-trash" style="font-size:18px;"></i></button>
+    </div>`).join('');
+  sumEl.innerHTML=`
+    <div style="font-size:15px;font-weight:700;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:12px;">ملخص الطلب</div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;"><span style="color:var(--muted);">المجموع الفرعي</span><span>ر.س ${subtotal}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;"><span style="color:var(--muted);">الشحن</span><span>${shipping===0?'<span style="color:var(--green);font-weight:700;">مجاني</span>':'ر.س '+shipping}</span></div>
+    ${subtotal<300?`<div style="background:var(--green-lt);border-radius:8px;padding:8px 10px;font-size:12px;color:#27500A;margin-bottom:12px;"><i class="ti ti-info-circle"></i> أضف ر.س ${300-subtotal} للحصول على شحن مجاني</div>`:''}
+    <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;border-top:1px solid var(--border);padding-top:12px;margin-bottom:16px;"><span>الإجمالي</span><span>ر.س ${total}</span></div>
+    <a href="checkout.html"><button class="btn-pr" style="width:100%;justify-content:center;padding:13px;font-size:15px;">إتمام الشراء <i class="ti ti-arrow-left"></i></button></a>
+    <a href="products.html"><button class="btn-ghost" style="width:100%;justify-content:center;margin-top:8px;">متابعة التسوق</button></a>`;
+}
+
+function changeQty(id,delta){
+  const idx=cart.findIndex(i=>i.id===id);
+  if(idx>-1){cart[idx].qty+=delta;if(cart[idx].qty<=0)cart.splice(idx,1);}
+  saveCart();updateCartUI();renderCart();
+}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);saveCart();updateCartUI();renderCart();}
+renderCart();
+</script>
+</body></html>
